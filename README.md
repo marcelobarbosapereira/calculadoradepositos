@@ -17,4 +17,4 @@ npm test
 npm run build
 ```
 
-O projeto gera um service worker e um manifesto instalável com `vite-plugin-pwa`. A aplicação não envia os valores para um servidor nem carrega fontes externas: as últimas entradas e a preferência de tema são salvas apenas no `localStorage` do navegador.
+O projeto gera um service worker e um manifesto instalável com `vite-plugin-pwa`. A aplicação não envia os valores para um servidor e inclui a fonte Sora localmente para funcionar sem conexão.
