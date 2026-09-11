@@ -12,6 +12,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   background: #f4f2ed;
 }
 
@@ -20,6 +21,7 @@ button { cursor: pointer; }
 
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   padding: 32px 20px;
@@ -227,21 +229,99 @@ input:focus-visible {
 }
 
 @media (max-width: 620px) {
-  .page { align-items: start; padding: 20px 14px; }
-  .calculator { padding: 34px 27px 25px; border-radius: 22px; }
-  .calculator-header { margin-bottom: 30px; }
-  .kicker { font-size: 11px; }
-  h1 { font-size: 22px; }
-  .mode-tabs { margin-inline: -2px; }
-  .mode-tabs button { min-height: 66px; padding-inline: 5px; font-size: 11px; }
-  .field { padding-block: 16px; }
-  .field-label { font-size: 13px; }
-  .field-hint { max-width: 48%; font-size: 11px; }
-  .input-row input { font-size: 20px; }
+  .page {
+    align-items: start;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .calculator {
+    padding: 22px 20px 14px;
+    border-radius: 20px;
+  }
+
+  .calculator-header { margin-bottom: 17px; }
+  .kicker { font-size: 10px; }
+
+  h1 {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.15;
+  }
+
+  .mode-tabs {
+    margin: 0 -2px 15px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .mode-tabs button {
+    min-height: 50px;
+    padding-inline: 4px;
+    font-size: 10px;
+  }
+
+  .field { padding-block: 9px; }
+  .field:first-child { padding-top: 3px; }
+  .field-label { font-size: 12px; }
+  .field-hint { max-width: 49%; font-size: 10px; }
+
+  .input-row {
+    min-height: 35px;
+    padding-top: 4px;
+  }
+
+  .input-row input { font-size: 18px; }
+  .input-row input::placeholder, .affix { font-size: 13px; }
+
+  .actions {
+    margin-top: 13px;
+    padding-top: 12px;
+  }
+
+  .notice, .error {
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .notice svg, .clear-button svg, .calculate-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .error { margin-top: -3px; }
+
+  .calculate-button {
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+  .clear-button {
+    min-height: 34px;
+    margin-top: 2px;
+    padding-block: 4px;
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 380px) {
-  .page { padding-inline: 8px; }
-  .calculator { padding-inline: 20px; }
-  .mode-tabs button { font-size: 10px; }
+  .page { padding-inline: 6px; }
+  .calculator { padding-inline: 16px; }
+  .mode-tabs button { font-size: 9px; }
+}
+
+@media (max-width: 620px) and (max-height: 700px) {
+  .page { padding-block: 5px; }
+  .calculator { padding-block: 15px 8px; }
+  .calculator-header { margin-bottom: 11px; }
+  h1 { font-size: 18px; }
+  .mode-tabs { margin-bottom: 10px; }
+  .mode-tabs button { min-height: 43px; }
+  .field { padding-block: 6px; }
+  .input-row { min-height: 31px; }
+  .actions { margin-top: 8px; padding-top: 8px; }
+  .notice, .error { margin-bottom: 6px; }
+  .calculate-button { min-height: 42px; }
+  .clear-button { min-height: 30px; }
 }
