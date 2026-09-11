@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.local
+verification*.png
+.DS_Store
