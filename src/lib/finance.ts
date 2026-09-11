@@ -91,7 +91,21 @@ export function formatBRL(value: number, options?: Intl.NumberFormatOptions): st
 }
 
 export function parseNumber(value: string): number {
-  const normalized = value.trim().replace(/R\$\s?/g, '').replace(/\./g, '').replace(',', '.')
+  const cleaned = value.trim().replace(/R\$\s?/gi, '').replace(/\s/g, '')
+  const lastComma = cleaned.lastIndexOf(',')
+  const lastDot = cleaned.lastIndexOf('.')
+  let normalized = cleaned
+
+  if (lastComma >= 0 && lastDot >= 0) {
+    const decimalSeparator = lastComma > lastDot ? ',' : '.'
+    const thousandsSeparator = decimalSeparator === ',' ? /\./g : /,/g
+    normalized = cleaned.replace(thousandsSeparator, '').replace(decimalSeparator, '.')
+  } else if (lastComma >= 0) {
+    normalized = cleaned.replace(/\./g, '').replace(',', '.')
+  } else if ((cleaned.match(/\./g) ?? []).length > 1) {
+    normalized = cleaned.replace(/\./g, '')
+  }
+
   const parsed = Number(normalized.replace(/[^\d.-]/g, ''))
   return Number.isFinite(parsed) ? parsed : 0
 }
